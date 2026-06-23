@@ -1,0 +1,56 @@
+US Treasury Yield Curve: Analysis & Strategy Backtest
+Rates Trading Tool Project Writeup 
+June 2026 
+
+Overview 
+
+This project builds a rates trading analytical tool Python across four components: a live US Treasury yield curve constructed from real market data, a DV01 and duration calculator across all maturities, a macro event overlay quantifying how Fed decisions and CPI releases drive curve moves, and a DWI-neutral 2s10s curve trade backtest. 
+
+Methodology 
+
+Yield Curve Construction 
+
+US Treasury yields across five maturities (3M, 2Y, 5Y, 10Y, 30Y) were pulled from Yahoo Finance and the Federal Reserve's FRED database. The 2s10s spread (10Y minus 2Y yield) and 5s30s spread were calculated and plotted historically. As of June 2026, the 2s10s spread stands at 0.26bps: flat having normalised from deep inversion. This reflects a market that has repriced near-term Fed rates upward without materially shifting long-run inflation expectations. 
+
+DV01 and Duration Analysis 
+
+A bond pricer was implemented to calculate Macaulay duration, modified duration, and DV01 for each maturity. DV01 is the dollar change in bond value per one basis point move in yield. Key findings: the 10Y DV01 ($0.800 per $1,000 face) is 4.21x the 2Y DV01 and the 30Y DV01 ($1.563) is 8.2x the 2Y. A $100m position in 30-year Treasuries carries over $156,000 of DV01.
+
+Macro Event Overlay 
+
+Twenty macro events were overlaid onto yield curve history, covering eight FOMC decisions, eleven CPI releases, and the Warsh Fed appointment Yield moves were measured in a one-day window around each event The most significant observation: the Warsh appointment on 1 March 2026 produced a textbook bear flattening. The 2Y yield rose 13.0bps versus 9.4bps on the 10Y, compressing the 2s10s spread by 3.6bps on the day. The front end moved disproportionately as the 2-year yield directly prices near-term Fed rate expectations Warsh's hawkish signal immediately repriced the short end upward while long-run Inflation expectations remained anchored. 
+
+2s10s Curve Trade Backtest 
+
+A DV01-neutral 2s10s mean reversion strategy was backtested over twelve months The hedge ratio of 4.21x ensured the position was insulated from parallel yield curve shifts, with P&L driven purely by changes in the spread. A z-score signal (60-day rolling window) triggered steepener and flattener positions.
+
+Backtest Results 
+
+Metric	Result
+Total P&L	$6,000
+Sharpe Ratio	0.21
+Win Rate	52%
+Max Drawdown	-$21,000
+Hedge Ratio (2Y per unit 10Y)	4.21x
+Position Sizing	$100,000 DV01-neutral
+
+Interpretation & Trading Implications 
+
+Why the strategy underperformed 
+
+A Sharpe of 0.21 reflects near-zero edge. The strategy made $6,000 against a max drawdown of $21,200, a deeply unfavourable risk:reward ratio. The root cause is regime mismatch, as mean reversion assumes the spread oscillates around a stable mean: but the 2s10s over this period was on a structural one-way normalisation from deep inversion toward zero, driven by the Warsh appointment and the market's repricing of the higher-for-longer Fed narrative.
+
+What a better signal looks like
+
+The appropriate signal for this macro regime would have been momentum-based. A trader who identified in March that Warsh's appointment marked a structural regime shift toward a steeper curve would have held a steepener throughout Q2 2026. 
+
+Current market implications
+
+With the 2s10s at 0.26bps and the VIX normalised from its March spike of 31, the curve appears to be 
+approaching a potential inflection point. If Warsh delivers further hawkish guidance, the 2-year could reprice 
+higher still, driving further flattening or re-inversion. Alternatively, any softening in CPI or labour market data 
+could allow the Fed to signal cuts, steepening the curve sharply from current flat levels. The asymmetry of the 
+current position makes this an unusually Interesting environment for curve trading. 
+
+Technical stack: Python (NumPy, pandas, matplotIib, yfinance, pandas-datareader), Google Colab. Full source code available 
+on request.
